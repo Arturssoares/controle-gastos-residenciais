@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/ControleGastosResidenciais.WebApi/ControleGastosResidenciais.WebApi.csproj" />
+    <Project Path="backend/ControleGastosResidenciais.WebApi.Tests/ControleGastosResidenciais.WebApi.Tests.csproj" />
+  </Folder>
+</Solution>

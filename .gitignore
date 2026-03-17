@@ -1,0 +1,11 @@
+backend/**/bin/
+backend/**/obj/
+frontend/node_modules/
+frontend/dist/
+backend/ControleGastosResidenciais.WebApi/App_Data/
+.dotnet/
+.nuget/
+auth-test.log
+auth-test.err.log
+sqlite-auth-test.log
+sqlite-auth-test.err.log

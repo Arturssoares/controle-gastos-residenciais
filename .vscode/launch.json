@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend (.NET)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "backend: build",
+      "program": "${workspaceFolder}\\backend\\ControleGastosResidenciais.WebApi\\bin\\Debug\\net10.0\\ControleGastosResidenciais.WebApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}\\backend\\ControleGastosResidenciais.WebApi",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/swagger"
+      }
+    },
+    {
+      "name": "Frontend (Vite)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -Command \"$env:PATH='D:\\Arquivos e Programas;' + $env:PATH; & 'D:\\Arquivos e Programas\\npm.cmd' run dev -- --host 127.0.0.1 --open\"",
+      "cwd": "${workspaceFolder}\\frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack",
+      "configurations": [
+        "Backend (.NET)",
+        "Frontend (Vite)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "backend: build",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}\\backend\\ControleGastosResidenciais.WebApi\\ControleGastosResidenciais.WebApi.csproj",
+        "/p:RestoreIgnoreFailedSources=true"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "backend: run",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}\\backend\\ControleGastosResidenciais.WebApi\\ControleGastosResidenciais.WebApi.csproj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Now listening on:"
+        }
+      }
+    },
+    {
+      "label": "frontend: dev",
+      "type": "shell",
+      "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-Command",
+        "$env:PATH='D:\\Arquivos e Programas;' + $env:PATH; & 'D:\\Arquivos e Programas\\npm.cmd' run dev -- --host 127.0.0.1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "127.0.0.1:5173"
+        }
+      }
+    },
+    {
+      "label": "fullstack: run",
+      "dependsOn": [
+        "backend: run",
+        "frontend: dev"
+      ],
+      "dependsOrder": "parallel"
+    }
+  ]
+}
